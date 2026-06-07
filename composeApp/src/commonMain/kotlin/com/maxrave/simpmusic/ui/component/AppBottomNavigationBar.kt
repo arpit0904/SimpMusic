@@ -115,13 +115,21 @@ fun AppBottomNavigationBar(
                             stringResource(screen.title),
                             style =
                                 if (selectedIndex == screen.ordinal) {
-                                    typo().bodySmall
+                                    typo().bodySmall.copy(color = Color.White)
                                 } else {
-                                    typo().bodySmall.greyScale()
+                                    typo().bodySmall.copy(color = Color(0xFFB3B3B3))
                                 },
                         )
                     },
                     icon = screen.icon,
+                    colors =
+                        NavigationBarItemDefaults.colors(
+                            indicatorColor = Color.Transparent,
+                            selectedIconColor = Color.White,
+                            unselectedIconColor = Color(0xFFB3B3B3),
+                            selectedTextColor = Color.White,
+                            unselectedTextColor = Color(0xFFB3B3B3),
+                        ),
                     modifier =
                         Modifier.windowInsetsPadding(
                             NavigationBarDefaults.windowInsets,

@@ -41,3 +41,6 @@ sentry.properties
 /desktopApp/generated.conveyor.conf
 # Conveyor output directory
 /output/
+
+# Local self-contained build toolchain (JDK/SDK/Gradle)
+/.tools/

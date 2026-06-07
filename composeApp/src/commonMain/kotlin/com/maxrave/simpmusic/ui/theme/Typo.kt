@@ -53,56 +53,56 @@ fun typo(): Typography {
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             bodyMedium =
                 TextStyle(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             bodyLarge =
                 TextStyle(
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             displayLarge =
                 TextStyle(
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             headlineMedium =
                 TextStyle(
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             headlineLarge =
                 TextStyle(
                     fontSize = 23.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             labelMedium =
                 TextStyle(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             labelSmall =
                 TextStyle(
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = fontFamily,
-                    color = Color(0xFFA8A8A8),
+                    color = Color(0xFFB3B3B3),
                 ),
             // ...
         )

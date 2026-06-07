@@ -2539,7 +2539,7 @@ fun NowPlayingScreenContent(
                                     )
                                 }
                             } else {
-                                PlayPauseButton(isPlaying = controllerState.isPlaying, modifier = Modifier.size(48.dp)) {
+                                PlayPauseButton(isPlaying = controllerState.isPlaying, modifier = Modifier.size(48.dp), filledGreen = true) {
                                     sharedViewModel.onUIEvent(UIEvent.PlayPause)
                                 }
                             }
