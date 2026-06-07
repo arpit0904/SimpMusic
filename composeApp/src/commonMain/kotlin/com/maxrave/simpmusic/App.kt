@@ -129,7 +129,8 @@ fun App(viewModel: SharedViewModel = koinInject()) {
     val showNotificationPermissionDialog by viewModel.showNotificationPermissionDialog.collectAsStateWithLifecycle()
 
     val isTranslucentBottomBar by viewModel.getTranslucentBottomBar().collectAsStateWithLifecycle(DataStoreManager.FALSE)
-    val isLiquidGlassEnabled by viewModel.getEnableLiquidGlass().collectAsStateWithLifecycle(DataStoreManager.FALSE)
+    // Audiva: always use the flat Spotify-style nav + mini-player (liquid-glass disabled)
+    val isLiquidGlassEnabled = DataStoreManager.FALSE
     // MiniPlayer visibility logic
     var isShowMiniPlayer by rememberSaveable {
         mutableStateOf(true)
