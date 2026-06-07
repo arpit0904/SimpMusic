@@ -48,3 +48,7 @@ sentry.properties
 # JVM crash logs
 hs_err_pid*.log
 replay_pid*.log
+
+# Signing (keep secret - never commit)
+/signing/
+keystore.properties

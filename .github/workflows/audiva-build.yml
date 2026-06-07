@@ -1,0 +1,84 @@
+name: Build Audiva
+
+# Cloud version of update-audiva.ps1:
+#   merge latest SimpMusic release -> keep the Audiva skin -> build signed APK -> publish a release.
+# Obtainium on your phone watches these releases and installs them (stays Audiva).
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Build + publish even if already up to date"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 3 * * 1" # every Monday 03:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork (with submodule)
+        uses: actions/checkout@v4
+        with:
+          ref: spotify-ui
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Merge latest SimpMusic release
+        id: merge
+        run: |
+          git config user.name "audiva-bot"
+          git config user.email "audiva-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/maxrave-dev/SimpMusic.git || true
+          git fetch upstream --tags --quiet
+          TAG=$(curl -s https://api.github.com/repos/maxrave-dev/SimpMusic/releases/latest | grep -m1 '"tag_name"' | cut -d '"' -f4)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$TAG" HEAD; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "Already current with $TAG"
+          else
+            git merge --no-edit "$TAG" || { echo "::error::Merge conflict with $TAG - resolve manually"; exit 1; }
+            git submodule update --init --recursive
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tune Gradle memory for the runner
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC" >> ~/.gradle/gradle.properties
+
+      - name: Restore signing keystore
+        run: |
+          mkdir -p signing
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > signing/audiva.keystore
+          printf 'storeFile=signing/audiva.keystore\nstorePassword=%s\nkeyAlias=audiva\nkeyPassword=%s\n' \
+            "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_PASSWORD }}" > keystore.properties
+
+      - name: Build APK
+        run: ./gradlew :androidApp:assembleDebug --stacktrace
+
+      - name: Push merged changes
+        if: steps.merge.outputs.new == 'true'
+        run: git push origin spotify-ui
+
+      - name: Publish Audiva release
+        if: steps.merge.outputs.new == 'true' || inputs.force == true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: audiva-${{ steps.merge.outputs.tag }}-r${{ github.run_number }}
+          name: Audiva (SimpMusic ${{ steps.merge.outputs.tag }})
+          body: "Audiva-skinned build merged from SimpMusic ${{ steps.merge.outputs.tag }}."
+          files: androidApp/build/outputs/apk/debug/androidApp-arm64-v8a-debug.apk
