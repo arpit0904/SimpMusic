@@ -105,6 +105,7 @@ import com.maxrave.logger.Logger
 import com.maxrave.simpmusic.Platform
 import com.maxrave.simpmusic.expect.ui.fileSaverResult
 import com.maxrave.simpmusic.expect.ui.openEqResult
+import com.maxrave.simpmusic.ui.screen.other.EqualizerSheet
 import com.maxrave.simpmusic.extension.bytesToMB
 import com.maxrave.simpmusic.extension.displayString
 import com.maxrave.simpmusic.extension.isTwoLetterCode
@@ -492,6 +493,9 @@ fun SettingScreen(
         mutableStateOf(false)
     }
     var showThirdPartyLibraries by rememberSaveable {
+        mutableStateOf(false)
+    }
+    var showEqualizer by rememberSaveable {
         mutableStateOf(false)
     }
 
@@ -944,6 +948,13 @@ fun SettingScreen(
                         title = stringResource(Res.string.skip_silent),
                         subtitle = stringResource(Res.string.skip_no_music_part),
                         switch = (skipSilent to { viewModel.setSkipSilent(it) }),
+                    )
+                    SettingItem(
+                        title = "Equalizer & Bass Boost",
+                        subtitle = "Tune the sound + tuned Extra Bass, inside Audiva",
+                        onClick = {
+                            showEqualizer = true
+                        },
                     )
                     SettingItem(
                         title = stringResource(Res.string.open_system_equalizer),
@@ -2496,6 +2507,12 @@ fun SettingScreen(
                 }
             },
         )
+    }
+
+    if (showEqualizer) {
+        EqualizerSheet(audioSessionId = viewModel.getAudioSessionId()) {
+            showEqualizer = false
+        }
     }
 
     if (showThirdPartyLibraries) {
