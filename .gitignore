@@ -44,3 +44,7 @@ sentry.properties
 
 # Local self-contained build toolchain (JDK/SDK/Gradle)
 /.tools/
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
