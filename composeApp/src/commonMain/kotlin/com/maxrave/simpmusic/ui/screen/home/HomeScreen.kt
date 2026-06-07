@@ -850,30 +850,14 @@ fun HomeTopAppBar(navController: NavController) {
             Column {
                 Text(
                     text = stringResource(Res.string.app_name),
-                    style = typo().titleMedium,
+                    style = typo().titleLarge,
                     color = Color.White,
-                    modifier = Modifier.padding(bottom = 4.dp),
+                    modifier = Modifier.padding(bottom = 2.dp),
                 )
                 Text(
-                    text =
-                        when (hour) {
-                            in 6..12 -> {
-                                stringResource(Res.string.good_morning)
-                            }
-
-                            in 13..17 -> {
-                                stringResource(Res.string.good_afternoon)
-                            }
-
-                            in 18..23 -> {
-                                stringResource(Res.string.good_evening)
-                            }
-
-                            else -> {
-                                stringResource(Res.string.good_night)
-                            }
-                        },
+                    text = "By Arpit",
                     style = typo().bodySmall,
+                    color = Color(0xFFB3B3B3),
                 )
             }
         },
